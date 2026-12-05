@@ -698,6 +698,7 @@ describe("formatTimezone", () => {
 		expect(formatTimezone("America/New_York")).toBe("New York (EST/EDT)");
 		expect(formatTimezone("Europe/London")).toBe("London (GMT/BST)");
 		expect(formatTimezone("Asia/Tokyo")).toBe("Tokyo (JST)");
+		expect(formatTimezone("Asia/Kolkata")).toBe("India (IST)");
 	});
 
 	it("returns the raw value for an unknown timezone", () => {
