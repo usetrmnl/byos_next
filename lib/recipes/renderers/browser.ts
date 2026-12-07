@@ -80,6 +80,10 @@ export async function renderWithBrowser(
 				value: c.value,
 				domain,
 				path: "/",
+				// Chrome rejects __Secure-/__Host- prefixed cookies without the
+				// secure flag (better-auth uses __Secure- behind an https baseURL).
+				// 127.0.0.1 is a trustworthy origin, so secure cookies still apply.
+				secure: c.name.startsWith("__Secure-") || c.name.startsWith("__Host-"),
 			}));
 			// Cookies are set on the per-render context — they go away with it.
 			await context.setCookie(...cookiesToSet);
