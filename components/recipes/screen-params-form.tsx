@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
 import type {
 	RecipeParamDefinition,
 	RecipeParamDefinitions,
@@ -87,21 +88,23 @@ const renderField = (
 					}}
 				/>
 			);
-		default:
-			return (
-				<Input
-					type="text"
-					id={key}
-					name={key}
-					value={
-						typeof value === "string" || typeof value === "number" ? value : ""
-					}
-					placeholder={definition.placeholder}
-					onChange={(event: ChangeEvent<HTMLInputElement>) =>
-						onChange(key, event.target.value)
-					}
-				/>
+		default: {
+			const props = {
+				id: key,
+				name: key,
+				value:
+					typeof value === "string" || typeof value === "number" ? value : "",
+				placeholder: definition.placeholder,
+				onChange: (
+					event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+				) => onChange(key, event.target.value),
+			};
+			return definition.multiline ? (
+				<Textarea {...props} />
+			) : (
+				<Input type="text" {...props} />
 			);
+		}
 	}
 };
 
