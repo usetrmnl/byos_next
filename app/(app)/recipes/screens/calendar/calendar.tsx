@@ -15,14 +15,11 @@ import { getEventAppearance } from "./event-appearance";
 import getCalendarData, { type CalendarData } from "./getData";
 
 export const paramsSchema = z.object({
-	icsUrl: z
-		.string()
-		.default("")
-		.describe("One or more iCal (.ics) feed URLs, separated by newlines")
-		.meta({
-			title: "iCal URL(s)",
-			placeholder: "https://calendar.google.com/calendar/ical/.../basic.ics",
-		}),
+	icsUrl: z.string().default("").describe("One feed per line, up to 5").meta({
+		title: "iCal URL(s)",
+		multiline: true,
+		placeholder: "https://calendar.google.com/calendar/ical/.../basic.ics",
+	}),
 	timezone: z
 		.string()
 		.default("Australia/Sydney")

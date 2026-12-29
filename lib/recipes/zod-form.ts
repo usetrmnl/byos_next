@@ -15,6 +15,7 @@ export type RecipeParamDefinition = {
 	description?: string;
 	default?: unknown;
 	placeholder?: string;
+	multiline?: boolean;
 };
 
 export type RecipeParamDefinitions = Record<string, RecipeParamDefinition>;
@@ -22,6 +23,7 @@ export type RecipeParamDefinitions = Record<string, RecipeParamDefinition>;
 type FieldMeta = {
 	title?: string;
 	placeholder?: string;
+	multiline?: boolean;
 };
 
 type ZodInternals = {
@@ -82,7 +84,7 @@ function readDescription(schema: z.ZodTypeAny): string | undefined {
 }
 
 /**
- * Read `.meta({ title, placeholder })` set anywhere in the schema chain.
+ * Read `.meta({ title, placeholder, multiline })` on the field or its base type.
  * Zod 4 stores meta on the global registry — `.meta(obj)` is the supported
  * way to attach UI hints.
  */
@@ -91,7 +93,7 @@ function readMeta(schema: z.ZodTypeAny): FieldMeta {
 		typeof schema.meta === "function"
 			? (schema.meta() as FieldMeta | undefined)
 			: undefined;
-	if (meta && (meta.title || meta.placeholder)) return meta;
+	if (meta && (meta.title || meta.placeholder || meta.multiline)) return meta;
 	const base = unwrapToBaseType(schema);
 	const baseMeta =
 		typeof base.meta === "function"
@@ -142,6 +144,9 @@ export function zodObjectToParamDefinitions(
 			...(defaultValue !== undefined ? { default: defaultValue } : {}),
 			...(meta.placeholder !== undefined
 				? { placeholder: meta.placeholder }
+				: {}),
+			...(type === "string" && meta.multiline === true
+				? { multiline: true }
 				: {}),
 		};
 	}
